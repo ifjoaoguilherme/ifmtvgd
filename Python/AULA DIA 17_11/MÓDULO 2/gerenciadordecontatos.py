@@ -1,64 +1,61 @@
 import contatos
-continuar = True
 
-while continuar:
-    print('1-Cadastrar 2-Listar 3-Buscar 4-Editar 5-Excluir 0-Sair')
-    p = int(input('Digite a operação que deseja fazer a seguir: '))
+def mostrar(lista):
+    if not lista:
+        print("Nenhum contato encontrado.")
+        return
 
-    if p == 0:
-        print('Saindo do programa...')
-        break
-    elif p == 1:
-        print('=== ADICIONAR CONTATO === ')
-        nome = str(input('Digite o nome do usuário adicionado: '))
-        tel = str(input('Digite o telefone do usuário adicionado: '))
-        em = str(input('Digite o e-mail do usuário adicionado: '))
+    lista = contatos.listar(lista)
+    for numero, contato in enumerate(lista, 1):
+        print(f"{numero}. {contato['nome']} | {contato['telefone']} | {contato['email']}")
 
-        novo = {
-            "nome": nome,
-            "telefone": tel,
-            "email": em
-        }
 
-        contatos.agenda.append(novo)
-        print('Contato adicionado com sucesso!!!')
+def main():
+    agenda = []
+    print("=+= AGENDA PY =+=")
 
-    elif p == 2:
-        print('=== LISTA DE CONTATOS ===')
+    while True:
+        print("1-Cadastrar 2-Listar 3-Buscar 4-Editar 5-Excluir 0-Sair")
+        opcao = input("Opção: ").strip()
 
-        if len(contatos.agenda) == 0:
-            print('Agenda sem contatos.')
-        else:
-            contatos.agenda.sort(key = lambda item: item['nome'].lower())
-            
-            for contato in contatos.agenda:
-                print(f'Nome: {contato['nome']} | Telefone: {contato['telefone']} | E-Mail: {contato['email']}')
-    elif p == 3:
-        print('=== BUSCAR === ')
-
-        if len(contatos.agenda) == 0:
-            print('Agenda sem contatos.')
-        else:
-            busca = input('Digite o nome (ou parte dele) para a busca: ').strip().lower()
-            encontrados = []
-
-            for contato in contatos.agenda:
-                if busca in contato['nome'].lower():
-                    encontrados.append(contato)
-
-            if len(encontrados) == 0:
-                print('Nenhum contato encontrado.')
+        if opcao == "1":
+            nome = input("Nome: ")
+            telefone = input("Telefone: ")
+            email = input("E-mail (Enter pula): ")
+            if contatos.cadastrar(agenda, nome, telefone, email):
+                print(f"{nome.strip()} cadastrado(a)!")
             else:
-                print(f'Foram encontrados {len(encontrados)} contatos: ')
+                print(f"Já existe um contato chamado {nome} ou o nome está vazio.")
 
-            for contato in encontrados:
-                print(f'Nome: {contato['nome']} | Telefone: {contato['telefone']} | E-Mail: {contato['email']}')
-    elif p == 4:
-        print('=== EDITAR ===')
+        elif opcao == "2":
+            mostrar(agenda)
 
-        if len(contatos.agenda) == 0:
-                    print('Agenda sem contatos.')
+        elif opcao == "3":
+            busca = input("Buscar por: ")
+            mostrar(contatos.buscar(agenda, busca))
+
+        elif opcao == "4":
+            nome = input("Nome do contato: ")
+            telefone = input("Novo telefone (Enter mantém): ")
+            email = input("Novo e-mail (Enter mantém): ")
+            if contatos.editar(agenda, nome, telefone, email):
+                print("Contato atualizado.")
+            else:
+                print("Contato não encontrado.")
+
+        elif opcao == "5":
+            nome = input("Nome do contato: ")
+            if contatos.excluir(agenda, nome):
+                print("Contato excluído.")
+            else:
+                print("Contato não encontrado.")
+
+        elif opcao == "0":
+            break
+
         else:
-            for indice, contato in enumerate(contatos.agenda):
-                if busca in contato['nome'].lower():
-                    print(f'{indice + 1} Nome: {contato['nome']} | Telefone: {contato['telefone']} | E-Mail: {contato['email']}')
+            print("Opção inválida. Tente novamente.")
+
+
+if __name__ == "__main__":
+    main()
