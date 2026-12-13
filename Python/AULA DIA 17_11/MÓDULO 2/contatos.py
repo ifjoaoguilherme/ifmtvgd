@@ -51,6 +51,6 @@ def excluir(agenda, nome):
 
 if __name__ == "__main__":
     teste = []
-    cadastrar(teste, "Bia", "99999-1111", "bia@email.com")
-    cadastrar(teste, "Ana", "98888-2222")
+    cadastrar(teste, "ilia topuria", "99999-1111", "topuria@email.com")
+    cadastrar(teste, "alex poatan pereira", "98888-2222")
     print(listar(teste))
